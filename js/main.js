@@ -54,16 +54,15 @@ if (inquiryForm) {
     if (!inquiryForm.reportValidity()) return;
 
     const formData = new FormData(inquiryForm);
-    if (formData.get("website-check")) {
+    if (inquiryForm.querySelector("#inquiry-website").value) {
       inquiryStatus.textContent = "Die Anfrage konnte nicht vorbereitet werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut.";
       return;
     }
 
     const topic = String(formData.get("Thema"));
-    const email = String(formData.get("E-Mail"));
     const message = String(formData.get("Nachricht"));
-    const subject = encodeURIComponent(`Website-Anfrage: ${topic}`);
-    const body = encodeURIComponent(`Thema: ${topic}\nE-Mail: ${email}\n\nNachricht:\n${message}`);
+    const subject = encodeURIComponent(topic);
+    const body = encodeURIComponent(message);
     inquiryStatus.textContent = "Ihr E-Mail-Programm wird geöffnet. Bitte senden Sie die vorbereitete Nachricht dort ab.";
     window.location.href = `mailto:info@fh-kfz-meisterwerkstatt.de?subject=${subject}&body=${body}`;
   });

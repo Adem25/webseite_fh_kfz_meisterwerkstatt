@@ -21,7 +21,7 @@
       image.classList.add("image-fallback");
     };
   </script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261229-2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -212,7 +212,7 @@
             <h3 id="message-form-title">Womit können wir Ihnen helfen?</h3>
             <p>Wählen Sie ein Thema und schreiben Sie uns Ihr Anliegen.</p>
           </div>
-          <form id="inquiry-form" action="mailto:info@fh-kfz-meisterwerkstatt.de?subject=Website-Anfrage" method="post" enctype="text/plain">
+          <form id="inquiry-form" action="mailto:info@fh-kfz-meisterwerkstatt.de" method="post" enctype="text/plain">
             <div class="message-form-fields">
               <div class="message-form-field">
                 <label for="inquiry-topic">Thema</label>
@@ -229,17 +229,13 @@
                 </select>
               </div>
               <div class="message-form-field">
-                <label for="inquiry-email">Ihre E-Mail-Adresse</label>
-                <input id="inquiry-email" name="E-Mail" type="email" autocomplete="email" maxlength="254" required>
-              </div>
-              <div class="message-form-field message-form-field-wide">
                 <label for="inquiry-message">Ihre Nachricht</label>
                 <textarea id="inquiry-message" name="Nachricht" rows="6" required></textarea>
               </div>
             </div>
             <div class="message-form-trap" aria-hidden="true">
               <label for="inquiry-website">Dieses Feld bitte leer lassen</label>
-              <input id="inquiry-website" name="website-check" type="text" tabindex="-1" autocomplete="off">
+              <input id="inquiry-website" type="text" tabindex="-1" autocomplete="off">
             </div>
             <button class="button message-form-submit" type="submit">Nachricht per E-Mail senden <span aria-hidden="true">↗</span></button>
             <p class="message-form-status" id="inquiry-status" role="status" aria-live="polite"></p>
