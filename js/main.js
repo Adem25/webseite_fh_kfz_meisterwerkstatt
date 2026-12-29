@@ -60,7 +60,7 @@ const serviceDetails = {
     title: "Bremsen & Fahrwerk",
     items: [{
       name: "Bremsbeläge vorn erneuern",
-      description: "Bremsbeläge an einer Achse erneuern und Bremsanlage prüfen; Teile je nach Fahrzeug.",
+      description: "Bremsbeläge an einer Achse erneuern und Bremsanlage prüfen. Teile je nach Fahrzeug.",
       price: "ab 180 €"
     }]
   },
@@ -84,7 +84,7 @@ const serviceDetails = {
     title: "Reifenservice",
     items: [{
       name: "Räderwechsel (4 Räder)",
-      description: "Saisonaler Wechsel von vier Kompletträdern; Fahrzeug und Umfang können den Preis beeinflussen.",
+      description: "Saisonaler Wechsel von vier Kompletträdern. Fahrzeug und Umfang können den Preis beeinflussen.",
       price: "ab 35 €"
     }]
   },
@@ -92,7 +92,7 @@ const serviceDetails = {
     title: "Klimaservice",
     items: [{
       name: "Klimaanlagen-Service",
-      description: "Funktionskontrolle und Service; Kältemittel und Umfang sind fahrzeugabhängig.",
+      description: "Funktionskontrolle und Service. Kältemittel und Umfang sind fahrzeugabhängig.",
       price: "ab 79 €"
     }]
   },
@@ -100,7 +100,7 @@ const serviceDetails = {
     title: "Unfallschäden",
     items: [{
       name: "Schadensaufnahme",
-      description: "Erste Sichtprüfung und Beratung; Reparaturumfang wird nach Begutachtung festgelegt.",
+      description: "Erste Sichtprüfung und Beratung. Reparaturumfang wird nach Begutachtung festgelegt.",
       price: "Auf Anfrage"
     }]
   },
