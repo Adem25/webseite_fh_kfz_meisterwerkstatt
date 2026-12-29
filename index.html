@@ -7,7 +7,7 @@
   <meta name="description" content="FH Kfz Meisterwerkstatt in Herne – Inspektion, Reparatur und Wartung für alle Marken. Persönlich, zuverlässig und meistergeführt.">
   <title>FH Kfz Meisterwerkstatt | Herne</title>
   <link rel="icon" href="assets/logo/logo.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="css/style.css?v=20261229-13">
+  <link rel="stylesheet" href="css/style.css?v=20261229-14">
   <script>
     window.useImageFallback = function (image) {
       image.onerror = null;
@@ -21,7 +21,7 @@
       image.classList.add("image-fallback");
     };
   </script>
-  <script src="js/main.js?v=20261229-4" defer></script>
+  <script src="js/main.js?v=20261229-5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -215,12 +215,12 @@
           <div class="message-form-heading">
             <p class="eyebrow"><span class="eyebrow-line"></span> NACHRICHT SENDEN</p>
             <h3 id="message-form-title">Womit können wir Ihnen helfen?</h3>
-            <p>Wählen Sie ein Thema und schreiben Sie uns Ihr Anliegen.</p>
+            <p>Felder mit * sind Pflichtfelder. Telefonnummer ist optional.</p>
           </div>
           <form id="inquiry-form" action="mailto:info@fh-kfz-meisterwerkstatt.de" method="post" enctype="text/plain">
             <div class="message-form-fields">
-              <div class="message-form-field message-form-topic">
-                <label for="inquiry-topic">Thema</label>
+              <div class="message-form-field message-form-topic message-form-field-wide">
+                <label for="inquiry-topic">Thema *</label>
                 <select id="inquiry-topic" name="Thema" required>
                   <option value="" selected disabled>Bitte Thema auswählen</option>
                   <option>Inspektion &amp; Wartung</option>
@@ -235,7 +235,19 @@
                 </select>
               </div>
               <div class="message-form-field">
-                <label for="inquiry-message">Ihre Nachricht</label>
+                <label for="inquiry-phone">Telefonnummer (optional)</label>
+                <input id="inquiry-phone" name="Telefonnummer" type="tel" autocomplete="tel">
+              </div>
+              <div class="message-form-field">
+                <label for="inquiry-vehicle">Fahrzeugmarke / Modell *</label>
+                <input id="inquiry-vehicle" name="Fahrzeugmarke / Modell" type="text" autocomplete="off" placeholder="z. B. Volkswagen Golf" required>
+              </div>
+              <div class="message-form-field">
+                <label for="inquiry-year">Baujahr *</label>
+                <input id="inquiry-year" name="Baujahr" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="z. B. 2018" required>
+              </div>
+              <div class="message-form-field message-form-field-wide">
+                <label for="inquiry-message">Ihre Nachricht *</label>
                 <textarea id="inquiry-message" name="Nachricht" rows="6" required></textarea>
               </div>
             </div>

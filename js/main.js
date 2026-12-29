@@ -177,8 +177,13 @@ if (inquiryForm) {
 
     const topic = String(formData.get("Thema"));
     const message = String(formData.get("Nachricht"));
+    const phone = String(formData.get("Telefonnummer") || "").trim() || "Nicht angegeben";
+    const vehicle = String(formData.get("Fahrzeugmarke / Modell"));
+    const year = String(formData.get("Baujahr"));
     const subject = encodeURIComponent(topic);
-    const body = encodeURIComponent(message);
+    const body = encodeURIComponent(
+      `Thema: ${topic}\nTelefonnummer: ${phone}\nFahrzeugmarke / Modell: ${vehicle}\nBaujahr: ${year}\n\nNachricht:\n${message}`
+    );
     inquiryStatus.textContent = "Ihr E-Mail-Programm wird geöffnet. Bitte senden Sie die vorbereitete Nachricht dort ab.";
     window.location.href = `mailto:info@fh-kfz-meisterwerkstatt.de?subject=${subject}&body=${body}`;
   });
