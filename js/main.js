@@ -46,5 +46,28 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
+const inquiryForm = document.querySelector("#inquiry-form");
+if (inquiryForm) {
+  const inquiryStatus = document.querySelector("#inquiry-status");
+  inquiryForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!inquiryForm.reportValidity()) return;
+
+    const formData = new FormData(inquiryForm);
+    if (formData.get("website-check")) {
+      inquiryStatus.textContent = "Die Anfrage konnte nicht vorbereitet werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut.";
+      return;
+    }
+
+    const topic = String(formData.get("Thema"));
+    const email = String(formData.get("E-Mail"));
+    const message = String(formData.get("Nachricht"));
+    const subject = encodeURIComponent(`Website-Anfrage: ${topic}`);
+    const body = encodeURIComponent(`Thema: ${topic}\nE-Mail: ${email}\n\nNachricht:\n${message}`);
+    inquiryStatus.textContent = "Ihr E-Mail-Programm wird geöffnet. Bitte senden Sie die vorbereitete Nachricht dort ab.";
+    window.location.href = `mailto:info@fh-kfz-meisterwerkstatt.de?subject=${subject}&body=${body}`;
+  });
+}
+
 const currentYear = document.querySelector("#current-year");
 if (currentYear) currentYear.textContent = String(new Date().getFullYear());

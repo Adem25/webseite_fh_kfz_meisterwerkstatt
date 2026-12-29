@@ -206,6 +206,46 @@
             <p class="map-privacy">Kartenansicht wird erst nach Klick bei Google Maps geöffnet.</p>
           </div>
         </div>
+        <section class="message-form" aria-labelledby="message-form-title">
+          <div class="message-form-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> NACHRICHT SENDEN</p>
+            <h3 id="message-form-title">Womit können wir Ihnen helfen?</h3>
+            <p>Wählen Sie ein Thema und schreiben Sie uns Ihr Anliegen.</p>
+          </div>
+          <form id="inquiry-form" action="mailto:info@fh-kfz-meisterwerkstatt.de?subject=Website-Anfrage" method="post" enctype="text/plain">
+            <div class="message-form-fields">
+              <div class="message-form-field">
+                <label for="inquiry-topic">Thema</label>
+                <select id="inquiry-topic" name="Thema" required>
+                  <option value="" selected disabled>Bitte Thema auswählen</option>
+                  <option>Inspektion &amp; Wartung</option>
+                  <option>Bremsen &amp; Fahrwerk</option>
+                  <option>Diagnose &amp; Elektronik</option>
+                  <option>HU / AU Service (bald verfügbar)</option>
+                  <option>Reifenservice</option>
+                  <option>Klimaservice</option>
+                  <option>Unfallschäden</option>
+                  <option>Scheibenreparatur</option>
+                </select>
+              </div>
+              <div class="message-form-field">
+                <label for="inquiry-email">Ihre E-Mail-Adresse</label>
+                <input id="inquiry-email" name="E-Mail" type="email" autocomplete="email" maxlength="254" required>
+              </div>
+              <div class="message-form-field message-form-field-wide">
+                <label for="inquiry-message">Ihre Nachricht</label>
+                <textarea id="inquiry-message" name="Nachricht" rows="6" required></textarea>
+              </div>
+            </div>
+            <div class="message-form-trap" aria-hidden="true">
+              <label for="inquiry-website">Dieses Feld bitte leer lassen</label>
+              <input id="inquiry-website" name="website-check" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="button message-form-submit" type="submit">Nachricht per E-Mail senden <span aria-hidden="true">↗</span></button>
+            <p class="message-form-status" id="inquiry-status" role="status" aria-live="polite"></p>
+            <p class="message-form-note">Beim Absenden öffnet sich Ihr E-Mail-Programm. Die Nachricht wird erst gesendet, wenn Sie dort auf „Senden“ klicken.</p>
+          </form>
+        </section>
       </div>
     </section>
   </main>
