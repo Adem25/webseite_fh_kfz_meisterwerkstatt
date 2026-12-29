@@ -7,7 +7,7 @@
   <meta name="description" content="FH Kfz Meisterwerkstatt in Herne – Inspektion, Reparatur und Wartung für alle Marken. Persönlich, zuverlässig und meistergeführt.">
   <title>FH Kfz Meisterwerkstatt | Herne</title>
   <link rel="icon" href="assets/logo/logo.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="css/style.css?v=20261229-2">
+  <link rel="stylesheet" href="css/style.css?v=20261229-3">
   <script>
     window.useImageFallback = function (image) {
       image.onerror = null;
@@ -21,7 +21,7 @@
       image.classList.add("image-fallback");
     };
   </script>
-  <script src="js/main.js?v=20261229-2" defer></script>
+  <script src="js/main.js?v=20261229-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -74,39 +74,54 @@
         <h2 class="visually-hidden" id="services-title">Unsere Leistungen</h2>
         <div class="service-grid">
           <article class="service-card">
-            <div class="hex-icon custom-icon"><img src="assets/icons/leistungen/wartung.svg" alt="" aria-hidden="true"></div>
-            <h3><a href="#kontakt">Inspektion &amp; Wartung</a></h3><p>Werterhalt und zuverlässige Pflege nach Herstellervorgaben.</p><a class="service-link" href="#kontakt" aria-label="Inspektion und Wartung anfragen">Mehr erfahren <span>↗</span></a>
+            <h3><button class="service-trigger" type="button" data-service="maintenance" aria-expanded="false" aria-controls="service-detail-panel"><span class="hex-icon custom-icon"><img src="assets/bilder/leistungen/wartung.svg" alt="" aria-hidden="true"></span><span class="service-trigger-title">Inspektion &amp; Wartung</span></button></h3>
+            <p>Werterhalt und zuverlässige Pflege nach Herstellervorgaben.</p>
           </article>
           <article class="service-card">
-            <!-- TODO: Symbol bei Bedarf durch eine andere SVG-Datei aus assets/icons/leistungen/ ersetzen. -->
-            <div class="hex-icon custom-icon"><img src="assets/icons/leistungen/bremse.svg" alt="" aria-hidden="true"></div>
-            <h3><a href="#kontakt">Bremsen &amp; Fahrwerk</a></h3><p>Präzise Prüfung und Reparatur für mehr Sicherheit auf jeder Fahrt.</p><a class="service-link" href="#kontakt" aria-label="Bremsen und Fahrwerk anfragen">Mehr erfahren <span>↗</span></a>
+            <!-- TODO: Symbol bei Bedarf durch eine andere SVG-Datei aus assets/bilder/leistungen/ ersetzen. -->
+            <h3><button class="service-trigger" type="button" data-service="brakes" aria-expanded="false" aria-controls="service-detail-panel"><span class="hex-icon custom-icon"><img src="assets/bilder/leistungen/bremse.svg" alt="" aria-hidden="true"></span><span class="service-trigger-title">Bremsen &amp; Fahrwerk</span></button></h3>
+            <p>Präzise Prüfung und Reparatur für mehr Sicherheit auf jeder Fahrt.</p>
           </article>
           <article class="service-card">
-            <div class="hex-icon custom-icon"><img src="assets/icons/leistungen/diagnose.svg" alt="" aria-hidden="true"></div>
-            <h3><a href="#kontakt">Diagnose &amp; Elektronik</a></h3><p>Moderne Fehlerdiagnose, damit die Ursache schnell gefunden ist.</p><a class="service-link" href="#kontakt" aria-label="Diagnose und Elektronik anfragen">Mehr erfahren <span>↗</span></a>
+            <h3><button class="service-trigger" type="button" data-service="diagnostics" aria-expanded="false" aria-controls="service-detail-panel"><span class="hex-icon custom-icon"><img src="assets/bilder/leistungen/diagnose.svg" alt="" aria-hidden="true"></span><span class="service-trigger-title">Diagnose &amp; Elektronik</span></button></h3>
+            <p>Moderne Fehlerdiagnose, damit die Ursache schnell gefunden ist.</p>
           </article>
           <article class="service-card">
-            <div class="hex-icon custom-icon"><img src="assets/icons/leistungen/hu-au.svg" alt="" aria-hidden="true"></div>
-            <h3><a href="#kontakt">HU / AU Service (bald verfügbar)</a></h3><p>Der HU-/AU-Service ist in Vorbereitung und wird in Kürze angeboten.</p><a class="service-link" href="#kontakt" aria-label="Informationen zum geplanten HU-/AU-Service anfragen">Mehr erfahren <span>↗</span></a>
+            <h3><button class="service-trigger" type="button" data-service="hu-au" aria-expanded="false" aria-controls="service-detail-panel"><span class="hex-icon custom-icon"><img src="assets/bilder/leistungen/hu-au.svg" alt="" aria-hidden="true"></span><span class="service-trigger-title">HU / AU Service (bald verfügbar)</span></button></h3>
+            <p>Der HU-/AU-Service ist in Vorbereitung und wird in Kürze angeboten.</p>
           </article>
           <article class="service-card">
-            <div class="hex-icon custom-icon"><img src="assets/icons/leistungen/reifen.svg" alt="" aria-hidden="true"></div>
-            <h3><a href="#kontakt">Reifenservice</a></h3><p>Reifenwechsel und Beratung für die passende Bereifung.</p><a class="service-link" href="#kontakt" aria-label="Reifenservice anfragen">Mehr erfahren <span>↗</span></a>
+            <h3><button class="service-trigger" type="button" data-service="tires" aria-expanded="false" aria-controls="service-detail-panel"><span class="hex-icon custom-icon"><img src="assets/bilder/leistungen/reifen.svg" alt="" aria-hidden="true"></span><span class="service-trigger-title">Reifenservice</span></button></h3>
+            <p>Reifenwechsel und Beratung für die passende Bereifung.</p>
           </article>
           <article class="service-card">
-            <div class="hex-icon custom-icon"><img src="assets/icons/leistungen/klima.svg" alt="" aria-hidden="true"></div>
-            <h3><a href="#kontakt">Klimaservice</a></h3><p>Für frische Luft und eine leistungsfähige Klimaanlage.</p><a class="service-link" href="#kontakt" aria-label="Klimaservice anfragen">Mehr erfahren <span>↗</span></a>
+            <h3><button class="service-trigger" type="button" data-service="climate" aria-expanded="false" aria-controls="service-detail-panel"><span class="hex-icon custom-icon"><img src="assets/bilder/leistungen/klima.svg" alt="" aria-hidden="true"></span><span class="service-trigger-title">Klimaservice</span></button></h3>
+            <p>Für frische Luft und eine leistungsfähige Klimaanlage.</p>
           </article>
           <article class="service-card">
-            <div class="hex-icon custom-icon"><img src="assets/icons/leistungen/unfall.svg" alt="" aria-hidden="true"></div>
-            <h3><a href="#kontakt">Unfallschäden</a></h3><p>Fachgerechte Instandsetzung nach einem Unfall.</p><a class="service-link" href="#kontakt" aria-label="Unfallschäden anfragen">Mehr erfahren <span>↗</span></a>
+            <h3><button class="service-trigger" type="button" data-service="accident" aria-expanded="false" aria-controls="service-detail-panel"><span class="hex-icon custom-icon"><img src="assets/bilder/leistungen/unfall.svg" alt="" aria-hidden="true"></span><span class="service-trigger-title">Unfallschäden</span></button></h3>
+            <p>Fachgerechte Instandsetzung nach einem Unfall.</p>
           </article>
           <article class="service-card">
-            <div class="hex-icon custom-icon"><img src="assets/icons/leistungen/scheibe.svg" alt="" aria-hidden="true"></div>
-            <h3><a href="#kontakt">Scheibenreparatur</a></h3><p>Reparatur oder Austausch bei Schäden an der Fahrzeugscheibe.</p><a class="service-link" href="#kontakt" aria-label="Scheibenreparatur anfragen">Mehr erfahren <span>↗</span></a>
+            <h3><button class="service-trigger" type="button" data-service="glass" aria-expanded="false" aria-controls="service-detail-panel"><span class="hex-icon custom-icon"><img src="assets/bilder/leistungen/scheibe.svg" alt="" aria-hidden="true"></span><span class="service-trigger-title">Scheibenreparatur</span></button></h3>
+            <p>Reparatur oder Austausch bei Schäden an der Fahrzeugscheibe.</p>
           </article>
         </div>
+        <section class="service-detail" id="service-detail-panel" aria-labelledby="service-detail-title" aria-live="polite" hidden>
+          <div class="service-detail-header">
+            <h3 id="service-detail-title"></h3>
+            <button class="service-detail-close" type="button" aria-label="Leistungsdetails schließen">Schließen</button>
+          </div>
+          <div class="service-table-wrap">
+            <table class="service-table">
+              <thead>
+                <tr><th scope="col">Service</th><th scope="col">Beschreibung</th><th scope="col">Preis</th></tr>
+              </thead>
+              <tbody id="service-detail-rows"></tbody>
+            </table>
+          </div>
+          <p class="service-price-note">Unverbindliche Beispiel-Richtpreise. Der tatsächliche Preis richtet sich nach Fahrzeug und Aufwand; ein verbindliches Angebot erhalten Sie nach Prüfung.</p>
+        </section>
         <p class="service-note">Sie haben ein anderes Anliegen? <a href="tel:+491627290588">Rufen Sie uns einfach an.</a></p>
       </div>
     </section>
@@ -226,6 +241,7 @@
                   <option>Klimaservice</option>
                   <option>Unfallschäden</option>
                   <option>Scheibenreparatur</option>
+                  <option>Sonstige</option>
                 </select>
               </div>
               <div class="message-form-field">

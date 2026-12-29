@@ -46,6 +46,122 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
+// TODO: Leistungsumfänge und Beispielpreise vor Veröffentlichung vom Betrieb bestätigen lassen.
+const serviceDetails = {
+  maintenance: {
+    title: "Inspektion & Wartung",
+    items: [{
+      name: "Ölwechsel",
+      description: "Öl, Ölfilter, Dichtungsringe (ggf. Ablassschraube), Altölentsorgung",
+      price: "150 €"
+    }]
+  },
+  brakes: {
+    title: "Bremsen & Fahrwerk",
+    items: [{
+      name: "Bremsbeläge vorn erneuern",
+      description: "Bremsbeläge an einer Achse erneuern und Bremsanlage prüfen; Teile je nach Fahrzeug.",
+      price: "ab 180 €"
+    }]
+  },
+  diagnostics: {
+    title: "Diagnose & Elektronik",
+    items: [{
+      name: "Fehlerspeicher auslesen",
+      description: "Elektronische Fehlercodes auslesen und erste Einschätzung des Befunds.",
+      price: "ab 39 €"
+    }]
+  },
+  "hu-au": {
+    title: "HU / AU Service",
+    items: [{
+      name: "HU / AU",
+      description: "Der Service ist in Vorbereitung und derzeit noch nicht buchbar.",
+      price: "Bald verfügbar"
+    }]
+  },
+  tires: {
+    title: "Reifenservice",
+    items: [{
+      name: "Räderwechsel (4 Räder)",
+      description: "Saisonaler Wechsel von vier Kompletträdern; Fahrzeug und Umfang können den Preis beeinflussen.",
+      price: "ab 35 €"
+    }]
+  },
+  climate: {
+    title: "Klimaservice",
+    items: [{
+      name: "Klimaanlagen-Service",
+      description: "Funktionskontrolle und Service; Kältemittel und Umfang sind fahrzeugabhängig.",
+      price: "ab 79 €"
+    }]
+  },
+  accident: {
+    title: "Unfallschäden",
+    items: [{
+      name: "Schadensaufnahme",
+      description: "Erste Sichtprüfung und Beratung; Reparaturumfang wird nach Begutachtung festgelegt.",
+      price: "Auf Anfrage"
+    }]
+  },
+  glass: {
+    title: "Scheibenreparatur",
+    items: [{
+      name: "Steinschlagreparatur",
+      description: "Reparatur eines Steinschlags, sofern der Schaden technisch reparabel ist.",
+      price: "ab 99 €"
+    }]
+  }
+};
+
+const serviceDetailPanel = document.querySelector("#service-detail-panel");
+const serviceDetailTitle = document.querySelector("#service-detail-title");
+const serviceDetailRows = document.querySelector("#service-detail-rows");
+const serviceDetailClose = document.querySelector(".service-detail-close");
+const serviceTriggers = document.querySelectorAll(".service-trigger");
+let activeServiceTrigger = null;
+
+if (serviceDetailPanel && serviceDetailTitle && serviceDetailRows) {
+  const closeServiceDetails = (restoreFocus = false) => {
+    serviceDetailPanel.hidden = true;
+    serviceTriggers.forEach((trigger) => trigger.setAttribute("aria-expanded", "false"));
+    if (restoreFocus && activeServiceTrigger) activeServiceTrigger.focus();
+    activeServiceTrigger = null;
+  };
+
+  serviceTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const details = serviceDetails[trigger.dataset.service];
+      if (!details) return;
+
+      if (activeServiceTrigger === trigger) {
+        closeServiceDetails();
+        return;
+      }
+
+      serviceDetailTitle.textContent = details.title;
+      serviceDetailRows.replaceChildren();
+      details.items.forEach((item) => {
+        const row = document.createElement("tr");
+        [item.name, item.description, item.price].forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        });
+        serviceDetailRows.append(row);
+      });
+
+      serviceTriggers.forEach((item) => item.setAttribute("aria-expanded", String(item === trigger)));
+      serviceDetailPanel.hidden = false;
+      activeServiceTrigger = trigger;
+    });
+  });
+
+  if (serviceDetailClose) {
+    serviceDetailClose.addEventListener("click", () => closeServiceDetails(true));
+  }
+}
+
 const inquiryForm = document.querySelector("#inquiry-form");
 if (inquiryForm) {
   const inquiryStatus = document.querySelector("#inquiry-status");
