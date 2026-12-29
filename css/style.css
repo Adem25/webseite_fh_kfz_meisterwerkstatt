@@ -171,6 +171,7 @@ h1 span, h2 span { color: var(--accent-green); }
 .message-form-field-wide { grid-column: auto; }
 .message-form-field label { color: var(--text-soft); font-size: 12px; font-weight: 700; }
 .message-form-field input, .message-form-field select, .message-form-field textarea { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid rgba(235,243,238,.18); border-radius: 3px; background: var(--bg-primary); color: var(--text-primary); font: inherit; font-size: 14px; }
+.message-form-topic select { max-width: 480px; min-height: 44px; padding: 8px 13px; }
 .message-form-field textarea { min-height: 150px; resize: vertical; }
 .message-form-field input:focus-visible, .message-form-field select:focus-visible, .message-form-field textarea:focus-visible { outline: 2px solid var(--accent-green); outline-offset: 2px; border-color: var(--accent-green); }
 .message-form-field select:invalid { color: var(--text-muted); }
