@@ -118,6 +118,8 @@ h1 span, h2 span { color: var(--accent-green); }
 .reviews-heading h2 { margin-bottom: 18px; }
 .reviews-heading > p:last-child { max-width: 410px; margin: 0; color: var(--text-muted); font-size: 13px; }
 .review-score { position: relative; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--line); background: rgba(24,27,29,.48); }
+.review-score:hover, .review-score:focus-visible { border-color: rgba(92,255,26,.65); }
+.review-score:focus-visible { outline: 2px solid var(--accent-green); outline-offset: 3px; }
 .score-number { font-size: 66px; font-weight: 800; line-height: 1; letter-spacing: -.07em; }
 .score-stars { margin-top: 10px; font-size: 19px; }
 .review-score p { margin: 7px 0 0; color: var(--text-muted); font-size: 11px; }
@@ -127,6 +129,10 @@ h1 span, h2 span { color: var(--accent-green); }
 .review-quotes blockquote { min-height: 160px; padding: 22px; margin: 0; border: 1px solid var(--line); background: rgba(24,27,29,.35); }
 .review-quotes blockquote p { margin: 13px 0; color: #e0e6e2; font-size: 13px; }
 .review-quotes cite { color: var(--text-muted); font-size: 10px; font-style: normal; }
+.review-details { margin: 12px 0; color: var(--text-soft); font-size: 11px; }
+.review-details summary { width: fit-content; color: var(--accent-green); cursor: pointer; font-weight: 700; }
+.review-full-text p { margin: 10px 0; }
+.review-full-text p:last-child { margin-bottom: 0; }
 .review-disclaimer { grid-column: 1/-1; margin: -35px 0 0; color: #87918c; font-size: 10px; }
 
 .contact { background: var(--bg-primary); }
@@ -192,6 +198,7 @@ h1 span, h2 span { color: var(--accent-green); }
   html { scroll-padding-top: 72px; }
   .container { width: min(100% - 38px, var(--content-width)); }
   .section-pad { padding: 78px 0; }
+  .site-header { position: fixed; backdrop-filter: none; }
   .header-inner { min-height: 72px; }
   .brand-mark { width: 42px; height: 42px; }
   .brand-copy strong { font-size: 17px; }
@@ -200,7 +207,7 @@ h1 span, h2 span { color: var(--accent-green); }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
-  .main-nav { position: fixed; inset: 72px 0 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 16px 21px 30px; overflow-y: auto; background: rgba(24,27,29,.98); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+  .main-nav { position: fixed; z-index: 21; inset: 72px 0 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 16px 21px 30px; overflow-y: auto; background: #181b1d; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
   .main-nav.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
   .main-nav > a:not(.button) { padding: 15px 3px; border-bottom: 1px solid var(--line); font-size: 15px; }
   .main-nav .nav-phone { display: block; }
