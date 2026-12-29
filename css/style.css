@@ -146,7 +146,7 @@ h1 span, h2 span { color: var(--accent-green); }
 .review-quotes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
 .review-quotes blockquote { min-height: 160px; padding: 22px; margin: 0; border: 1px solid var(--line); background: rgba(24,27,29,.35); }
 .review-quotes blockquote p { margin: 13px 0; color: #e0e6e2; font-size: 13px; }
-.review-quotes cite { color: var(--text-muted); font-size: 10px; font-style: normal; }
+.review-quotes cite { display: block; margin-top: 6px; color: var(--text-primary); font-size: 12px; font-style: normal; font-weight: 700; }
 .review-details { margin: 12px 0; color: var(--text-soft); font-size: 11px; }
 .review-details summary { width: fit-content; color: var(--accent-green); cursor: pointer; font-weight: 700; }
 .review-full-text p { margin: 10px 0; }
