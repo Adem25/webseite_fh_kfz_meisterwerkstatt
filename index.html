@@ -7,7 +7,7 @@
   <meta name="description" content="FH Kfz Meisterwerkstatt in Herne – Inspektion, Reparatur und Wartung für alle Marken. Persönlich, zuverlässig und meistergeführt.">
   <title>FH Kfz Meisterwerkstatt | Herne</title>
   <link rel="icon" href="assets/logo/logo.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="css/style.css?v=20261230-1">
+  <link rel="stylesheet" href="css/style.css?v=20261230-2">
   <script>
     window.useImageFallback = function (image) {
       image.onerror = null;
@@ -21,7 +21,7 @@
       image.classList.add("image-fallback");
     };
   </script>
-  <script src="js/main.js?v=20261229-5" defer></script>
+  <script src="js/main.js?v=20261230-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -132,9 +132,33 @@
       <div class="container about-grid">
         <div class="about-visual">
           <!-- TODO: Eigenes Werkstatt-/Teamfoto in assets/bilder/ueber-uns/ ablegen und den src-Pfad ersetzen. -->
-          <div class="photo-frame"><img class="image-slot" src="assets/bilder/ueber-uns/team.jpg" alt="Einblick in die FH Kfz Meisterwerkstatt" loading="lazy" onerror="window.useImageFallback(this)"></div>
-          <div class="photo-stamp"><strong>FH</strong><span>MEISTERBETRIEB<br>IN HERNE</span></div>
-          <div class="visual-caption"><span class="caption-dot"></span> Persönlich. Kompetent. Zuverlässig.</div>
+          <div class="about-photo">
+            <div class="photo-frame"><img class="image-slot" src="assets/bilder/ueber-uns/team.jpg" alt="Einblick in die FH Kfz Meisterwerkstatt" loading="lazy" onerror="window.useImageFallback(this)"></div>
+            <div class="photo-stamp"><strong>FH</strong><span>MEISTERBETRIEB<br>IN HERNE</span></div>
+            <div class="about-visual-actions">
+              <div class="visual-caption"><span class="caption-dot"></span> Persönlich. Kompetent. Zuverlässig.</div>
+              <button class="team-trigger" type="button" aria-expanded="false" aria-controls="team-detail-panel">
+                Team ansehen
+                <span class="service-trigger-indicator" aria-hidden="true"><svg viewBox="0 0 24 14" focusable="false"><path d="M3 3l9 8 9-8"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <section class="team-detail" id="team-detail-panel" aria-labelledby="team-detail-title" hidden>
+            <div class="team-detail-header">
+              <h3 id="team-detail-title">Unser Team</h3>
+              <button class="team-detail-close" type="button" aria-label="Teamübersicht schließen">Schließen</button>
+            </div>
+            <div class="team-table-wrap">
+              <table class="team-table">
+                <thead>
+                  <tr><th scope="col">Rolle</th><th scope="col">Name</th><th scope="col">Kompetenz seit</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td data-label="Rolle">Kfz-Meister &amp; Inhaber</td><td data-label="Name">Hamil-Selman Lacin</td><td data-label="Kompetenz seit">2019</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </div>
         <div class="about-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> GUT ZU WISSEN</p>

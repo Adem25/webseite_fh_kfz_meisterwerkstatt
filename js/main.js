@@ -162,6 +162,28 @@ if (serviceDetailPanel && serviceDetailTitle && serviceDetailRows) {
   }
 }
 
+const teamTrigger = document.querySelector(".team-trigger");
+const teamDetailPanel = document.querySelector("#team-detail-panel");
+const teamDetailClose = document.querySelector(".team-detail-close");
+
+if (teamTrigger && teamDetailPanel) {
+  const closeTeamDetails = (restoreFocus = false) => {
+    teamDetailPanel.hidden = true;
+    teamTrigger.setAttribute("aria-expanded", "false");
+    if (restoreFocus) teamTrigger.focus();
+  };
+
+  teamTrigger.addEventListener("click", () => {
+    const isOpen = teamTrigger.getAttribute("aria-expanded") === "true";
+    teamTrigger.setAttribute("aria-expanded", String(!isOpen));
+    teamDetailPanel.hidden = isOpen;
+  });
+
+  if (teamDetailClose) {
+    teamDetailClose.addEventListener("click", () => closeTeamDetails(true));
+  }
+}
+
 const inquiryForm = document.querySelector("#inquiry-form");
 if (inquiryForm) {
   const inquiryStatus = document.querySelector("#inquiry-status");
